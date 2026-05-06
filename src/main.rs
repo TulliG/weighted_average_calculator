@@ -3,9 +3,9 @@ use weighted_average_calculator::{Exam, calculate_weighted_average};
 
 fn main() -> io::Result<()>{
 
-    println!("Welcome to the wighted average calculator!");
-    println!("Please insert your exam throug exams and cfu in two arguments on the same line.");
-    println!("When you are done inserting exams, insert q and you'll see your weighted average!");
+    println!("Welcome to the Weighted Average Calculator!");
+    println!("Please enter each exam's grade and credits separated by a space (e.g., '28 9').");
+    println!("Type 'q' and press Enter when you're done to see your final average.");
 
     let mut input = String::new();
     let mut exams: Vec<Exam> = Vec::new();
@@ -20,42 +20,28 @@ fn main() -> io::Result<()>{
 
         if input.trim() == "q" {
             let result = calculate_weighted_average(&exams);
-            println!("You weighted average is {result}");
+            println!("Your weighted average is: {result:.3}");
             return Ok(());
         }
 
         let mut iter = input.split_whitespace();
-        let grade_string = iter.next();
-        let grade = match  grade_string {
-            Some(value) => match value.parse::<u8>() {
-                Ok(parse) => parse,
-                Err(_err) => {
-                    println!("The value of the grade must be an integer");
-                    continue;
-                }
-            },
-            None => {
-                println!("Grade value is not valid");
-                continue;
-            }
+
+        let grade = if let Some(Ok(g)) = iter.next().map( |s| s.parse()) {
+            g
+        } else {
+            println!("Grade value is not valid");
+            continue;
         };
 
-        let cfu_string = iter.next();
-        let cfu = match cfu_string {
-            Some(value) => match value.parse::<u8>() {
-                Ok(parse) => parse,
-                Err(_err) => {
-                    println!("The value of the cfu must be an integer");
-                    continue;
-                }
-            },
-            None => {
-                println!("Cfu value is not valid");
-                continue;
-            }
+
+        let credits = if let Some(Ok(c)) = iter.next().map( |s| s.parse()) {
+            c
+        } else {
+            println!("Credits value is not valid");
+            continue;
         };
 
-        let exam = Exam::new(grade, cfu);
+        let exam = Exam::new(grade, credits);
         match exam {
             Ok(value) => exams.push(value),
             Err(err) => {
