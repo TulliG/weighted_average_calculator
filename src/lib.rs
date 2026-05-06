@@ -1,7 +1,7 @@
 
 pub struct Exam {
-    pub grade: u8,
-    pub cfu: u8,
+    grade: u8,
+    cfu: u8,
 }
 
 impl Exam {
@@ -18,16 +18,31 @@ impl Exam {
         Ok(Self { grade, cfu })
     }
 
-    pub fn grade(&self) -> u8 {
-        self.grade
-    }
+    // pub fn grade(&self) -> u8 {
+    //     self.grade
+    // }
 
-    pub fn cfu(&self) -> u8 {
-        self.cfu
-    }
+    // pub fn cfu(&self) -> u8 {
+    //     self.cfu
+    // }
 }
 
-pub fn calculate_weighted_average(Vec::<Exam>) -> f32 {
+pub fn calculate_weighted_average(exams: &Vec::<Exam>) -> f32 {
+    let mut nom:f32 = 0.0;
+    let mut den: f32 = 0.0;
+    for esame in exams {
+        let grade_f32 = esame.grade as f32;
+        let cfu_f32 = esame.cfu as f32;
+
+        nom += grade_f32 * cfu_f32;
+        den += cfu_f32;
+    }
     
+    if den == 0.0 {
+        0.0
+    }
+    else {
+        nom/den
+    }
 }
 

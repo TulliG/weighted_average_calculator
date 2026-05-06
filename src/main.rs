@@ -1,5 +1,5 @@
 use std::{io};
-use weighted_average_calculator::Exam;
+use weighted_average_calculator::{Exam, calculate_weighted_average};
 
 fn main() -> io::Result<()>{
 
@@ -12,7 +12,8 @@ fn main() -> io::Result<()>{
         io::stdin().read_line(&mut input)?;
 
         if input.trim() == "q" {
-            println!("Sei uscito dal programma!");
+            let result = calculate_weighted_average(exams);
+            println!("You wighted average is {result}");
             return Ok(());
         }
 
@@ -51,7 +52,7 @@ fn main() -> io::Result<()>{
         match exam {
             Ok(value) => exams.push(value),
             Err(err) => {
-                println!(err);
+                println!("{}", err);
                 continue;
             }
         };
