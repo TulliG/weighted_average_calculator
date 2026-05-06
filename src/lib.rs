@@ -27,7 +27,7 @@ impl Exam {
     // }
 }
 
-pub fn calculate_weighted_average(exams: &Vec::<Exam>) -> f32 {
+pub fn calculate_weighted_average(exams: &[Exam]) -> f32 {
     let mut nom:f32 = 0.0;
     let mut den: f32 = 0.0;
     for esame in exams {
