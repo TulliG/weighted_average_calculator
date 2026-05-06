@@ -1,7 +1,7 @@
 use std::io::{self, Write};
 use weighted_average_calculator::{Exam, calculate_weighted_average};
 
-fn main() -> io::Result<()>{
+fn main() -> io::Result<()> {
 
     println!("Welcome to the Weighted Average Calculator!");
     println!("Please enter each exam's grade and credits separated by a space (e.g., '28 9').");

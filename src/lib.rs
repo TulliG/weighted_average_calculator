@@ -11,8 +11,8 @@ impl Exam {
         if grade < 18 || grade > 30 {
             return Err("Invalid grade: must be between 18 and 30.");
         }
-        if credits < 1 || credits > 20 {
-            return Err("Invalid credits: must be between 1 and 20.");
+        if credits < 1 || credits > 30 {
+            return Err("Invalid credits: must be between 1 and 30.");
         }
 
         Ok(Self { grade, credits })
